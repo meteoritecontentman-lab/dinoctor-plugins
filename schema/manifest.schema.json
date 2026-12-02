@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dinoctor plugin manifest",
+  "type": "object",
+  "required": ["id", "name", "version", "apiVersion", "permissions", "main"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$" },
+    "apiVersion": { "const": 1 },
+    "description": { "type": "string", "maxLength": 400 },
+    "author": { "type": "string" },
+    "license": { "type": "string" },
+    "permissions": {
+      "type": "array",
+      "items": { "enum": ["project:read", "project:write", "render", "media", "spend", "network", "engine:all"] },
+      "uniqueItems": true
+    },
+    "main": { "type": "string" },
+    "contributes": {
+      "type": "object",
+      "properties": {
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" },
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "mutates": { "type": "boolean" },
+              "params": { "type": "object" }
+            }
+          }
+        },
+        "panels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "entry"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" },
+              "title": { "type": "string" },
+              "entry": { "type": "string" },
+              "width": { "type": "number", "minimum": 200, "maximum": 3000 },
+              "height": { "type": "number", "minimum": 200, "maximum": 3000 }
+            }
+          }
+        },
+        "presets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "file"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$" },
+              "title": { "type": "string" },
+              "file": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

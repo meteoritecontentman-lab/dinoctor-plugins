@@ -1,0 +1,41 @@
+{
+  "name": "dinoctor-plugins",
+  "version": "0.1.0",
+  "description": "A plugin/extension system for Dinoctor, built on its local MCP bridge. Sandboxed plugin host, MCP tools, WebView-style panels and shareable .dinoplugin packs.",
+  "type": "module",
+  "bin": {
+    "dinoctor-plugin": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/host.mjs",
+    "./manifest": "./src/manifest.mjs"
+  },
+  "files": [
+    "src",
+    "schema",
+    "templates"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "demo": "node src/cli.mjs demo",
+    "demo:mock": "node test/demo-mock.mjs",
+    "serve": "node src/cli.mjs serve",
+    "doctor": "node src/cli.mjs doctor"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "dinoctor",
+    "mcp",
+    "plugins",
+    "video",
+    "editor"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "fflate": "^0.8.2",
+    "zod": "^4.5.4"
+  }
+}

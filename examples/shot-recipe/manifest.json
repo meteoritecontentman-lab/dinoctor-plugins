@@ -1,0 +1,21 @@
+{
+  "id": "dev.meteorite.shot-recipe",
+  "name": "Shot Recipe",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "description": "Adds a one-click command to give the current shot a clean directed setup: sensible place, camera, light and a short text. Uses only the official Dinoctor MCP tools through the plugin bridge.",
+  "author": "Meteorite",
+  "license": "MIT",
+  "permissions": ["project:read", "project:write"],
+  "main": "index.mjs",
+  "contributes": {
+    "commands": [
+      {
+        "id": "apply",
+        "title": "Apply recipe to current shot",
+        "description": "Sets camera, light, place and a punchy text on the shot you are looking at.",
+        "mutates": true
+      }
+    ]
+  }
+}

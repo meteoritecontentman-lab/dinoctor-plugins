@@ -1,0 +1,21 @@
+{
+  "id": "dev.meteorite.shot-checker",
+  "name": "Shot Checker",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "description": "Reads the current shot and flags common problems: no cast, no text, very short length, or an all-white/empty-looking setup. Report-only, no changes.",
+  "author": "Meteorite",
+  "license": "MIT",
+  "permissions": ["project:read"],
+  "main": "index.mjs",
+  "contributes": {
+    "commands": [
+      {
+        "id": "check",
+        "title": "Check current shot",
+        "description": "Returns a short report of issues to fix in the current shot.",
+        "mutates": false
+      }
+    ]
+  }
+}
