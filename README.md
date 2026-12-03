@@ -116,9 +116,11 @@ Next hardening steps I recommend:
 
 ## Where this lives
 
-- Source: `~/dev/dinoctor-plugins`
-- Example plugins: `~/dev/dinoctor-plugins/examples/shot-recipe`, `examples/shot-checker`
-- Schema: `~/dev/dinoctor-plugins/schema/manifest.schema.json`
+- GitHub: https://github.com/meteoritecontentman-lab/dinoctor-plugins
+- GitHub Pages docs: https://meteoritecontentman-lab.github.io/dinoctor-plugins/
+- Local source (POC): `~/dev/dinoctor-plugins`
+- Example plugins: `examples/shot-recipe`, `examples/shot-checker`
+- Schema: `schema/manifest.schema.json`
 
 ## Example: copy examples into your Plugins folder
 
