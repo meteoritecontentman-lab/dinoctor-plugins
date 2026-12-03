@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Small CLI to manage plugins locally. Built for the proof of concept.
+// Small CLI to manage plugins locally (beta).
 
 import { resolve } from "node:path";
 import { PluginHost } from "./host.mjs";
@@ -7,14 +7,13 @@ import { engineUp } from "./engine.mjs";
 import { pluginsRoot, pluginDataRoot } from "./config.mjs";
 import { API_VERSION } from "./manifest.mjs";
 import { PERMISSION_NOTES } from "./permissions.mjs";
-import { startPanelServer } from "./panel-server.mjs";
 import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 const cmd = args[0];
 
 const help = () => {
-  console.log(`dinoctor-plugin — manage Dinoctor plugins
+  console.log(`dinoctor-plugin — manage Dinoctor plugins (beta)
 
 Usage:
   dinoctor-plugin doctor
@@ -22,7 +21,6 @@ Usage:
   dinoctor-plugin install <folder-or-.dinoplugin>
   dinoctor-plugin uninstall <plugin-id>
   dinoctor-plugin run <plugin-id> <command-id> [--arg name=value ...]
-  dinoctor-plugin serve [--port 4799]
   dinoctor-plugin demo
 
 Folders:
@@ -106,20 +104,14 @@ const uninstall = async () => {
   console.log(`Uninstalled ${id}.`);
 };
 
-const serve = async () => {
-  const portFlag = args.indexOf("--port");
-  const port = portFlag >= 0 ? Number(args[portFlag + 1]) : 4799;
-  const server = await startPanelServer({ port });
-  console.log(`Panel server: http://127.0.0.1:${port}`);
-  console.log("Open a plugin panel from the list printed there (local only).");
-};
-
 const demo = async () => {
   const host = new PluginHost();
   await host.discover();
   const report = host.list();
   console.log("Plugins loaded:", report.plugins.map((p) => `${p.id}@${p.version}`).join(", ") || "(none)");
-  console.log("To try: 1) open Dinoctor, 2) run `node src/cli.mjs serve`, 3) open the panel URL shown.");
+  if (!report.plugins.length) {
+    console.log(`No plugins found. Add folders to: ${pluginsRoot()}`);
+  }
 };
 
 const main = async () => {
@@ -129,7 +121,6 @@ const main = async () => {
   if (cmd === "install") return await install();
   if (cmd === "uninstall") return await uninstall();
   if (cmd === "run") return await run();
-  if (cmd === "serve") return await serve();
   if (cmd === "demo") return await demo();
   throw new Error(`Unknown command "${cmd}". Run --help.`);
 };

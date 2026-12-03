@@ -1,6 +1,20 @@
-title: Dinoctor Plugin System
-description: A bridge-first plugin/extension system for Dinoctor (MCP-backed), with permissions, isolated runners, and drop-in plugins.
-theme: jekyll-theme-cayman
-show_downloads: false
-github:
-  is_project_page: true
+remote_theme: just-the-docs/just-the-docs@v0.10.0
+title: Dinoctor Plugins
+description: Bridge-first plugin system for Dinoctor. Permissions, isolated runners, drop-in plugins.
+color_scheme: dark
+search_enabled: true
+search.heading_level: 3
+aux_links:
+  "GitHub Repository":
+    - "https://github.com/meteoritecontentman-lab/dinoctor-plugins"
+nav_sort: case_insensitive
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "Back to top"
+footer_content: "Dinoctor Plugins is a proof of concept. Not affiliated with Dinoctor unless stated otherwise."
+gh_edit_link: true
+gh_edit_link_text: "Edit this page on GitHub"
+gh_edit_repository: "https://github.com/meteoritecontentman-lab/dinoctor-plugins"
+gh_edit_branch: "main"
+gh_edit_source: docs
+gh_edit_view_mode: "tree"
