@@ -1,0 +1,27 @@
+{
+  "id": "studio.meteorite.cinema-first-pack",
+  "name": "Cinema First Pack",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "description": "An amazing first plugin for Dinoctor: turns the current shot into a punchy, directed opening shot in one command — sets a cinematic camera move, mood lighting, cleans up the vibe, and adds a bold title card. Designed to be impressive in a demo video for the Dinoctor owner.",
+  "author": "Meteorite",
+  "license": "MIT",
+  "permissions": ["project:read", "project:write"],
+  "main": "index.mjs",
+  "contributes": {
+    "commands": [
+      {
+        "id": "make-opening-shot",
+        "title": "Make an opening shot (cinematic)",
+        "description": "Upgrades the shot you are looking at: cinematic camera, mood light, and a bold title text. Safe defaults for common styles (voxel/others) with fallbacks.",
+        "mutates": true
+      },
+      {
+        "id": "add-hook-text",
+        "title": "Add a hook text line",
+        "description": "Adds a short, loud hook line near the top of the current shot (great for Reels/Shorts).",
+        "mutates": true
+      }
+    ]
+  }
+}

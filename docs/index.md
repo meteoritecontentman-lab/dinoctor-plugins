@@ -71,6 +71,7 @@ Override with environment variables:
 mkdir -p ~/Dinoctor/Plugins
 cp -R examples/shot-checker ~/Dinoctor/Plugins/shot-checker
 cp -R examples/shot-recipe ~/Dinoctor/Plugins/shot-recipe
+cp -R examples/cinema-first-pack ~/Dinoctor/Plugins/cinema-first-pack
 node src/cli.mjs list
 ```
 
@@ -79,6 +80,7 @@ Run commands:
 ```bash
 node src/cli.mjs run dev.meteorite.shot-checker check
 node src/cli.mjs run dev.meteorite.shot-recipe apply
+node src/cli.mjs run studio.meteorite.cinema-first-pack make-opening-shot
 ```
 
 ## How plugins are used in Dinoctor (important)
