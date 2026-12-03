@@ -1,0 +1,6 @@
+title: Dinoctor Plugin System
+description: A bridge-first plugin/extension system for Dinoctor (MCP-backed), with permissions, isolated runners, and drop-in plugins.
+theme: jekyll-theme-cayman
+show_downloads: false
+github:
+  is_project_page: true
